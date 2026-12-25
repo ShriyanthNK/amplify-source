@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Amplify for YouTube",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "version": "0.1.5",
+  "description": "A cleaner YouTube on desktop. No accounts, no data collection.",
+  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "amplifyforyoutube@local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "action": { "default_title": "Amplify for YouTube", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }, "default_popup": "src/popup/popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "world": "MAIN",
+      "js": ["src/page/quality-player.js", "src/page/original-audio-player.js"]
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "run_at": "document_start",
+      "js": [
+        "src/shared/settings.js",
+        "src/content/selectors.js",
+        "src/content/core.js",
+        "src/content/features/shorts.js",
+        "src/content/features/grid.js",
+        "src/content/features/declutter.js",
+        "src/content/features/clean-look.js",
+        "src/content/features/search-only.js",
+        "src/content/features/speed.js",
+        "src/content/features/boost.js",
+        "src/content/features/watch-cleanup.js",
+        "src/content/features/quality.js",
+        "src/content/features/theater.js",
+        "src/content/features/autoplay.js",
+        "src/content/features/screenshot.js",
+        "src/content/features/mini-player.js",
+        "src/content/features/original-audio.js",
+        "src/content/features/moment-pins.js",
+        "src/content/features/time-left.js",
+        "src/content/features/speed-keys.js",
+        "src/content/features/control-bar.js"
+      ]
+    }
+  ]
+}

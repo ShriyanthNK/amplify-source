@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Amplify for YouTube</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img class="mark" src="../../icons/icon-128.png" alt="">
+    <h1>Amplify for YouTube</h1>
+  </header>
+  <div class="presets" role="group" aria-label="Presets"></div>
+  <p class="about" id="about" aria-live="polite"></p>
+  <div class="tabs" role="tablist" aria-label="Settings">
+    <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true">Home</button>
+    <button type="button" role="tab" id="tab-player" aria-controls="panel-player" aria-selected="false" tabindex="-1">Player</button>
+    <button type="button" role="tab" id="tab-watch" aria-controls="panel-watch" aria-selected="false" tabindex="-1">Video page</button>
+  </div>
+  <main>
+    <section role="tabpanel" id="panel-home" aria-labelledby="tab-home">
+      <div class="card">
+        <label class="row">
+          <span>Hide Shorts<small>On every page</small></span>
+          <input type="checkbox" role="switch" data-setting="hideShorts">
+        </label>
+        <div class="slider">
+          <label for="perRow">Videos per row</label>
+          <output for="perRow"></output>
+          <input type="range" id="perRow" data-setting="perRow" min="2" max="6" step="1">
+        </div>
+        <label class="row">
+          <span>Clean look</span>
+          <input type="checkbox" role="switch" data-setting="cleanLook">
+        </label>
+        <label class="row">
+          <span>Search only<small>Hides the home feed</small></span>
+          <input type="checkbox" role="switch" data-setting="searchOnly">
+        </label>
+      </div>
+      <h2>Hide from home</h2>
+      <div class="card">
+        <label class="row">
+          <span>Topic buttons</span>
+          <input type="checkbox" role="switch" data-setting="hideTopics">
+        </label>
+        <label class="row">
+          <span>Community posts</span>
+          <input type="checkbox" role="switch" data-setting="hidePosts">
+        </label>
+        <label class="row">
+          <span>Playables</span>
+          <input type="checkbox" role="switch" data-setting="hidePlayables">
+        </label>
+        <label class="row">
+          <span>Other shelves<small>News, banners and other rows</small></span>
+          <input type="checkbox" role="switch" data-setting="hideSections">
+        </label>
+      </div>
+    </section>
+    <section role="tabpanel" id="panel-player" aria-labelledby="tab-player" hidden>
+      <div class="card">
+        <div class="slider">
+          <label for="defaultSpeed">Default speed</label>
+          <output for="defaultSpeed"></output>
+          <input type="range" id="defaultSpeed" data-setting="defaultSpeed" min="0.25" max="8" step="0.25">
+        </div>
+        <div class="slider">
+          <label for="volumeBoost">Volume boost</label>
+          <output for="volumeBoost"></output>
+          <input type="range" id="volumeBoost" data-setting="volumeBoost" min="100" max="300" step="10">
+        </div>
+        <div class="slider">
+          <label for="videoQuality">Video quality</label>
+          <output for="videoQuality"></output>
+          <input type="range" id="videoQuality" data-setting="videoQuality" min="0" max="6" step="1">
+        </div>
+      </div>
+      <h2>In the player</h2>
+      <div class="card">
+        <label class="row">
+          <span>Speed keys<small>D faster, S slower, R reset. Hold D for 3×</small></span>
+          <input type="checkbox" role="switch" data-setting="speedKeys">
+        </label>
+        <label class="row">
+          <span>Moment pins<small>Press P to mark a spot with a note</small></span>
+          <input type="checkbox" role="switch" data-setting="momentPins">
+        </label>
+        <label class="row">
+          <span>Real time left<small>Counts your playback speed</small></span>
+          <input type="checkbox" role="switch" data-setting="realTimeLeft">
+        </label>
+        <label class="row">
+          <span>Player control bar<small>Speed and boost buttons</small></span>
+          <input type="checkbox" role="switch" data-setting="controlBar">
+        </label>
+        <label class="row">
+          <span>Scroll to change speed<small>Mouse wheel over the speed button</small></span>
+          <input type="checkbox" role="switch" data-setting="speedWheel">
+        </label>
+        <label class="row">
+          <span>Screenshot button<small>Needs the control bar</small></span>
+          <input type="checkbox" role="switch" data-setting="screenshotButton">
+        </label>
+      </div>
+    </section>
+    <section role="tabpanel" id="panel-watch" aria-labelledby="tab-watch" hidden>
+      <div class="card">
+        <label class="row">
+          <span>Theater mode<small>Turns on for each video</small></span>
+          <input type="checkbox" role="switch" data-setting="theaterMode">
+        </label>
+        <label class="row">
+          <span>Stop autoplay<small>Does not play the next video</small></span>
+          <input type="checkbox" role="switch" data-setting="autoplayOff">
+        </label>
+        <label class="row">
+          <span>Mini player<small>Video follows when you scroll down</small></span>
+          <input type="checkbox" role="switch" data-setting="miniPlayer">
+        </label>
+        <label class="row">
+          <span>Original audio<small>Skips YouTube’s auto-dubbing</small></span>
+          <input type="checkbox" role="switch" data-setting="originalAudio">
+        </label>
+      </div>
+      <h2>Hide</h2>
+      <div class="card">
+        <label class="row">
+          <span>Comments</span>
+          <input type="checkbox" role="switch" data-setting="hideComments">
+        </label>
+        <label class="row">
+          <span>Suggested videos</span>
+          <input type="checkbox" role="switch" data-setting="hideSuggestions">
+        </label>
+        <label class="row">
+          <span>End screen cards</span>
+          <input type="checkbox" role="switch" data-setting="hideEndCards">
+        </label>
+      </div>
+    </section>
+  </main>
+  <script src="../shared/settings.js"></script>
+  <script src="presets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
